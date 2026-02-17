@@ -15,17 +15,18 @@ A simple web application to manage students, offices, and their assignments with
 
 - **Frontend**: Vanilla HTML, CSS, and JavaScript (no frameworks)
 - **Data Storage**: Local JSON file (`data.json`)
-- **Server**: Python 3 HTTP server
+- **Server**: Python 3 HTTP server or Node.js HTTP server
 
 ## File Structure
 
 ```
-/Users/lafourcadep/Documents/test/
+office_tracker/
 ├── index.html       # Main HTML page
 ├── styles.css       # All CSS styles
 ├── app.js          # Application logic
 ├── data.json       # Data storage
-├── server.py       # HTTP server
+├── server.py       # Python HTTP server
+├── server.js       # Node.js HTTP server
 └── README.md       # This file
 ```
 
@@ -33,19 +34,27 @@ A simple web application to manage students, offices, and their assignments with
 
 ### Prerequisites
 
-- Python 3.x installed on your system
+- **Python option**: Python 3.x installed on your system
+- **Node.js option**: Node.js installed on your system
 - A modern web browser (Chrome, Firefox, Safari, or Edge)
 
 ### Starting the Application
 
 1. **Open Terminal** and navigate to the project directory:
    ```bash
-   cd /Users/lafourcadep/Documents/test
+   cd office_tracker
    ```
 
-2. **Start the Python HTTP server**:
+2. **Start the server** using either Python or Node.js:
+
+   **Option A — Python:**
    ```bash
    python3 server.py
+   ```
+
+   **Option B — Node.js:**
+   ```bash
+   node server.js
    ```
 
 3. **Open your web browser** and visit:
