@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Etudiants & Bureaux</title>
+    <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="static/logo_cea.svg.png" alt="CEA" class="header-logo">
+            <h1>Gestion des Etudiants & Bureaux</h1>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-primary">Actualiser</button>
+                <button id="downloadBtn" class="btn btn-success">Exporter JSON</button>
+            </div>
+        </header>
+
+        <!-- Navigation par onglets -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="offices">Bureaux</button>
+            <button class="tab-btn" data-tab="students">Etudiants</button>
+            <button class="tab-btn" data-tab="assignments">Affectations</button>
+            <button class="tab-btn" data-tab="timeline">Planning</button>
+        </nav>
+
+        <!-- Onglet Bureaux -->
+        <div id="offices-tab" class="tab-content active">
+            <section class="section">
+                <h2>Ajouter un bureau</h2>
+                <form id="officeForm" class="form">
+                    <div class="form-group">
+                        <label for="officeName">Nom du bureau :</label>
+                        <input type="text" id="officeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeLocation">Emplacement :</label>
+                        <input type="text" id="officeLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeCapacity">Capacite :</label>
+                        <input type="number" id="officeCapacity" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Liste des bureaux</h2>
+                <div id="officesTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Etudiants -->
+        <div id="students-tab" class="tab-content">
+            <section class="section">
+                <h2>Ajouter un etudiant</h2>
+                <form id="studentForm" class="form">
+                    <div class="form-group">
+                        <label for="studentName">Nom :</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email :</label>
+                        <input type="email" id="studentEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Numero etudiant :</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Liste des etudiants</h2>
+                <div id="studentsTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Affectations -->
+        <div id="assignments-tab" class="tab-content">
+            <section class="section">
+                <h2>Creer une affectation</h2>
+                <form id="assignmentForm" class="form">
+                    <div class="form-group">
+                        <label for="assignStudent">Etudiant :</label>
+                        <select id="assignStudent" required>
+                            <option value="">-- Choisir un etudiant --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignOffice">Bureau :</label>
+                        <select id="assignOffice" required>
+                            <option value="">-- Choisir un bureau --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignStartDate">Date de debut :</label>
+                        <input type="date" id="assignStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignEndDate">Date de fin :</label>
+                        <input type="date" id="assignEndDate" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Creer l'affectation</button>
+                </form>
+            </section>
+
+            <section class="section">
+                <h2>Affectations en cours</h2>
+                <div id="assignmentsTable"></div>
+            </section>
+        </div>
+
+        <!-- Onglet Planning -->
+        <div id="timeline-tab" class="tab-content">
+            <section class="section">
+                <h2>Planning d'occupation des bureaux</h2>
+                <div class="timeline-legend">
+                    <div class="legend-item">
+                        <span class="legend-color available"></span>
+                        <span>Disponible (&lt; 80%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color near-full"></span>
+                        <span>Presque plein (80-99%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color full"></span>
+                        <span>Complet (≥ 100%)</span>
+                    </div>
+                </div>
+                <div id="timelineContainer"></div>
+            </section>
+        </div>
+
+        <!-- Zone de messages -->
+        <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <script src="app.js?v=10"></script>
+</body>
+</html>
