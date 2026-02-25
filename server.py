@@ -7,6 +7,8 @@ Serves static files and provides per-entity save/archive endpoints.
 import http.server
 import socketserver
 import json
+import base64
+import os
 from pathlib import Path
 
 PORT = 8000
@@ -46,8 +48,21 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(json.dumps(obj).encode())
 
     def do_POST(self):
+        # POST /api/upload/photo
+        if self.path == '/api/upload/photo':
+            try:
+                body = json.loads(self._read_body())
+                filename = os.path.basename(body['filename'])
+                img_bytes = base64.b64decode(body['data'])
+                out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', filename)
+                with open(out_path, 'wb') as f:
+                    f.write(img_bytes)
+                self._json_response(200, {'path': f'static/{filename}'})
+            except (KeyError, ValueError, IOError) as e:
+                self._json_response(500, {'error': str(e)})
+
         # POST /api/save/<type>
-        if self.path.startswith('/api/save/'):
+        elif self.path.startswith('/api/save/'):
             entity = self.path[len('/api/save/'):]
             if entity not in ENTITY_TYPES:
                 self._json_response(404, {'error': f'Unknown entity type: {entity}'})

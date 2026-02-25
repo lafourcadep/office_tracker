@@ -1,20 +1,21 @@
 [
   {
-    "id": "paullafourcade_607406",
-    "name": "Paul Lafourcade",
-    "email": "a@e.fr",
-    "studentId": "607406"
+    "id": "aaa_343",
+    "name": "AAA",
+    "email": "a@cea.fr",
+    "studentId": "343",
+    "photo": "static/photo_aaa_343.jpg"
   },
   {
-    "id": "thopargana_333",
-    "name": "Th\u00e9o Pargana",
-    "email": "eee@ce.fr",
-    "studentId": "333"
+    "id": "moi_334204",
+    "name": "Moi",
+    "email": "moi@cea.fr",
+    "studentId": "334204"
   },
   {
-    "id": "feaeee_3428094",
-    "name": "FEA EEE",
-    "email": "eeee@fr.fr",
-    "studentId": "3428094"
+    "id": "theopargana_384",
+    "name": "Theo Pargana",
+    "email": "eeee@cea.fr",
+    "studentId": "384"
   }
 ]

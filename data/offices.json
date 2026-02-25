@@ -10,5 +10,17 @@
     "name": "B174",
     "location": "K/ET1",
     "capacity": 3
-  }    
+  },
+  {
+    "id": "b165_ket1_3",
+    "name": "B165",
+    "location": "K/ET1",
+    "capacity": 3
+  },
+ {
+    "id": "b171_ket1_3",
+    "name": "B171",
+    "location": "K/ET1",
+    "capacity": 3
+  }
 ]

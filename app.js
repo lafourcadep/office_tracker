@@ -73,6 +73,43 @@ async function saveCollection(type) {
 }
 
 /**
+ * Upload a photo file and return its server path
+ */
+async function uploadPhoto(file, studentId) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            const dataUrl = e.target.result;
+            const base64 = dataUrl.split(',')[1];
+            const ext = file.name.split('.').pop();
+            const filename = `photo_${studentId}.${ext}`;
+            try {
+                const res = await fetch('/api/upload/photo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename, data: base64 })
+                });
+                const json = await res.json();
+                resolve(json.path);
+            } catch (err) {
+                reject(err);
+            }
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+/**
+ * Get initials from a name (first letter of first and last word)
+ */
+function getInitials(name) {
+    const words = name.trim().split(/\s+/);
+    if (words.length === 1) return words[0][0].toUpperCase();
+    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+}
+
+/**
  * Archive deleted items to data_old
  */
 async function archiveItems(type, items) {
@@ -259,6 +296,15 @@ async function addStudent(event) {
         studentId
     };
 
+    const photoInput = document.getElementById('studentPhoto');
+    if (photoInput.files && photoInput.files[0]) {
+        try {
+            newStudent.photo = await uploadPhoto(photoInput.files[0], newStudent.id);
+        } catch (err) {
+            showMessage('Erreur upload photo : ' + err.message, 'error');
+        }
+    }
+
     data.students.push(newStudent);
     await saveCollection('students');
     renderStudents();
@@ -292,6 +338,29 @@ async function deleteStudent(studentId) {
 }
 
 /**
+ * Change a student's photo via a hidden file picker
+ */
+function changeStudentPhoto(studentId) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async () => {
+        if (!input.files || !input.files[0]) return;
+        const student = data.students.find(s => s.id === studentId);
+        if (!student) return;
+        try {
+            student.photo = await uploadPhoto(input.files[0], studentId);
+            await saveCollection('students');
+            renderStudents();
+            showMessage('Photo mise a jour', 'success');
+        } catch (err) {
+            showMessage('Erreur upload photo : ' + err.message, 'error');
+        }
+    };
+    input.click();
+}
+
+/**
  * Render students table
  */
 function renderStudents() {
@@ -313,16 +382,22 @@ function renderStudents() {
                 </tr>
             </thead>
             <tbody>
-                ${data.students.map(student => `
+                ${data.students.map(student => {
+                    const avatarHtml = student.photo
+                        ? `<img src="${student.photo}?v=${Date.now()}" class="student-avatar" alt="${escapeHtml(student.name)}">`
+                        : `<span class="student-avatar-initials">${getInitials(student.name)}</span>`;
+                    return `
                     <tr>
-                        <td>${escapeHtml(student.name)}</td>
+                        <td><div class="student-name-cell">${avatarHtml} ${escapeHtml(student.name)}</div></td>
                         <td>${escapeHtml(student.email)}</td>
                         <td>${escapeHtml(student.studentId)}</td>
                         <td>
+                            <button class="btn btn-secondary btn-sm" onclick="changeStudentPhoto('${student.id}')">📷</button>
                             <button class="btn btn-danger" onclick="deleteStudent('${student.id}')">Supprimer</button>
                         </td>
                     </tr>
-                `).join('')}
+                    `;
+                }).join('')}
             </tbody>
         </table>
     `;

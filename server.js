@@ -19,6 +19,10 @@ const MIME_TYPES = {
     '.js': 'application/javascript',
     '.json': 'application/json',
     '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
 };
@@ -118,6 +122,24 @@ const server = http.createServer(async (req, res) => {
             }
             fs.writeFileSync(archivePath, JSON.stringify(existing, null, 2));
             jsonResponse(res, 200, { ok: true });
+        } catch (e) {
+            jsonResponse(res, 500, { error: e.message });
+        }
+
+    } else if (req.method === 'POST' && urlPath === '/api/upload/photo') {
+        try {
+            const body = await readBody(req);
+            const { filename, data } = JSON.parse(body);
+            const safeName = path.basename(filename);
+            const imgBuffer = Buffer.from(data, 'base64');
+            const outPath = path.join(__dirname, 'static', safeName);
+            fs.writeFile(outPath, imgBuffer, (err) => {
+                if (err) {
+                    jsonResponse(res, 500, { error: err.message });
+                } else {
+                    jsonResponse(res, 200, { path: `static/${safeName}` });
+                }
+            });
         } catch (e) {
             jsonResponse(res, 500, { error: e.message });
         }

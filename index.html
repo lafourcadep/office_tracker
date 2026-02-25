@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des Etudiants & Bureaux</title>
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
     <div class="container">
@@ -68,6 +68,10 @@
                     <div class="form-group">
                         <label for="studentId">Numero etudiant :</label>
                         <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhoto">Photo (optionnel) :</label>
+                        <input type="file" id="studentPhoto" accept="image/*">
                     </div>
                     <button type="submit" class="btn btn-primary">Ajouter</button>
                 </form>
@@ -140,6 +144,6 @@
         <div id="messageArea" class="message-area"></div>
     </div>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
 </body>
 </html>
