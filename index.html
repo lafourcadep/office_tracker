@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des Etudiants & Bureaux</title>
+    <title>Gestion des Étudiants & Bureaux</title>
     <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
     <div class="container">
         <header>
             <img src="static/logo_cea.svg.png" alt="CEA" class="header-logo">
-            <h1>Gestion des Etudiants & Bureaux</h1>
+            <h1>Gestion des Étudiants & Bureaux</h1>
             <div class="header-actions">
                 <button id="refreshBtn" class="btn btn-primary">Actualiser</button>
                 <button id="downloadBtn" class="btn btn-success">Exporter JSON</button>
@@ -20,7 +20,7 @@
         <!-- Navigation par onglets -->
         <nav class="tabs">
             <button class="tab-btn active" data-tab="offices">Bureaux</button>
-            <button class="tab-btn" data-tab="students">Etudiants</button>
+            <button class="tab-btn" data-tab="students">Étudiants</button>
             <button class="tab-btn" data-tab="assignments">Affectations</button>
             <button class="tab-btn" data-tab="timeline">Planning</button>
         </nav>
@@ -30,17 +30,49 @@
             <section class="section">
                 <h2>Ajouter un bureau</h2>
                 <form id="officeForm" class="form">
-                    <div class="form-group">
-                        <label for="officeName">Nom du bureau :</label>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeBatiment">Bâtiment</label>
+                        <input type="text" id="officeBatiment" required>
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeEtage">Étage</label>
+                        <input type="text" id="officeEtage" required>
+                    </div>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeName">Pièce</label>
                         <input type="text" id="officeName" required>
                     </div>
-                    <div class="form-group">
-                        <label for="officeLocation">Emplacement :</label>
-                        <input type="text" id="officeLocation" required>
+                    <div class="form-group form-group-narrow">
+                        <label for="officeCapacity">Capacité</label>
+                        <select id="officeCapacity" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label for="officeCapacity">Capacite :</label>
-                        <input type="number" id="officeCapacity" min="1" required>
+                        <label>Réseaux</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" name="officeReseaux" value="A"> A</label>
+                            <label class="checkbox-label"><input type="checkbox" name="officeReseaux" value="O"> O</label>
+                            <label class="checkbox-label"><input type="checkbox" name="officeReseaux" value="C"> C</label>
+                            <label class="checkbox-label"><input type="checkbox" name="officeReseaux" value="S"> S</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeMateriel">Matériel informatique</label>
+                        <textarea id="officeMateriel" rows="2" placeholder="Ex: 2 PC, 1 écran..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeCoffres">Coffre(s)</label>
+                        <textarea id="officeCoffres" rows="2" placeholder="Ex: Coffre A, Coffre B..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Ajouter</button>
                 </form>
@@ -55,22 +87,34 @@
         <!-- Onglet Etudiants -->
         <div id="students-tab" class="tab-content">
             <section class="section">
-                <h2>Ajouter un etudiant</h2>
+                <h2>Ajouter un étudiant</h2>
                 <form id="studentForm" class="form">
                     <div class="form-group">
-                        <label for="studentName">Nom :</label>
+                        <label for="studentName">Nom</label>
                         <input type="text" id="studentName" required>
                     </div>
                     <div class="form-group">
-                        <label for="studentEmail">Email :</label>
-                        <input type="email" id="studentEmail" required>
+                        <label for="studentEmail">Encadrant</label>
+                        <input type="text" id="studentEmail" required>
                     </div>
                     <div class="form-group">
-                        <label for="studentId">Numero etudiant :</label>
+                        <label for="studentId">Numéro de badge</label>
                         <input type="text" id="studentId" required>
                     </div>
                     <div class="form-group">
-                        <label for="studentPhoto">Photo (optionnel) :</label>
+                        <label for="studentDepartement">Département</label>
+                        <input type="text" id="studentDepartement">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentService">Service</label>
+                        <input type="text" id="studentService">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentLaboratoire">Laboratoire</label>
+                        <input type="text" id="studentLaboratoire">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhoto">Photo (optionnel)</label>
                         <input type="file" id="studentPhoto" accept="image/*">
                     </div>
                     <button type="submit" class="btn btn-primary">Ajouter</button>
@@ -86,29 +130,29 @@
         <!-- Onglet Affectations -->
         <div id="assignments-tab" class="tab-content">
             <section class="section">
-                <h2>Creer une affectation</h2>
+                <h2>Créer une affectation</h2>
                 <form id="assignmentForm" class="form">
                     <div class="form-group">
-                        <label for="assignStudent">Etudiant :</label>
+                        <label for="assignStudent">Etudiant</label>
                         <select id="assignStudent" required>
                             <option value="">-- Choisir un etudiant --</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="assignOffice">Bureau :</label>
+                        <label for="assignOffice">Bureau</label>
                         <select id="assignOffice" required>
                             <option value="">-- Choisir un bureau --</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="assignStartDate">Date de debut :</label>
+                        <label for="assignStartDate">Date de début</label>
                         <input type="date" id="assignStartDate" required>
                     </div>
                     <div class="form-group">
-                        <label for="assignEndDate">Date de fin :</label>
+                        <label for="assignEndDate">Date de fin</label>
                         <input type="date" id="assignEndDate" required>
                     </div>
-                    <button type="submit" class="btn btn-primary">Creer l'affectation</button>
+                    <button type="submit" class="btn btn-primary">Créer l'affectation</button>
                 </form>
             </section>
 
@@ -125,15 +169,11 @@
                 <div class="timeline-legend">
                     <div class="legend-item">
                         <span class="legend-color available"></span>
-                        <span>Disponible (&lt; 80%)</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-color near-full"></span>
-                        <span>Presque plein (80-99%)</span>
+                        <span>Place disponible</span>
                     </div>
                     <div class="legend-item">
                         <span class="legend-color full"></span>
-                        <span>Complet (≥ 100%)</span>
+                        <span>Complet</span>
                     </div>
                 </div>
                 <div id="timelineContainer"></div>
@@ -142,6 +182,129 @@
 
         <!-- Zone de messages -->
         <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <!-- Modal modification bureau -->
+    <div id="editOfficeModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier le bureau</h2>
+            <form id="editOfficeForm">
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeBatiment">Bâtiment</label>
+                    <input type="text" id="editOfficeBatiment" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeEtage">Étage</label>
+                    <input type="text" id="editOfficeEtage" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeName">Pièce</label>
+                    <input type="text" id="editOfficeName" required>
+                </div>
+                <div class="form-group form-group-narrow">
+                    <label for="editOfficeCapacity">Capacité</label>
+                    <select id="editOfficeCapacity" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Réseaux</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" name="editOfficeReseaux" value="A"> A</label>
+                        <label class="checkbox-label"><input type="checkbox" name="editOfficeReseaux" value="O"> O</label>
+                        <label class="checkbox-label"><input type="checkbox" name="editOfficeReseaux" value="C"> C</label>
+                        <label class="checkbox-label"><input type="checkbox" name="editOfficeReseaux" value="S"> S</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editOfficeMateriel">Matériel informatique</label>
+                    <textarea id="editOfficeMateriel" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editOfficeCoffres">Coffre(s)</label>
+                    <textarea id="editOfficeCoffres" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditOfficeModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal modification affectation -->
+    <div id="editAssignmentModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier l'affectation</h2>
+            <form id="editAssignmentForm">
+                <div class="form-group">
+                    <label for="editAssignStudent">Étudiant</label>
+                    <select id="editAssignStudent" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignOffice">Bureau</label>
+                    <select id="editAssignOffice" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignStartDate">Date de début</label>
+                    <input type="date" id="editAssignStartDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAssignEndDate">Date de fin</label>
+                    <input type="date" id="editAssignEndDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditAssignmentModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal modification etudiant -->
+    <div id="editStudentModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Modifier l'etudiant</h2>
+            <form id="editStudentForm">
+                <div class="form-group">
+                    <label for="editStudentName">Nom</label>
+                    <input type="text" id="editStudentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentEncadrant">Encadrant</label>
+                    <input type="text" id="editStudentEncadrant" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentBadgeId">Numéro de badge</label>
+                    <input type="text" id="editStudentBadgeId" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentDepartement">Département</label>
+                    <input type="text" id="editStudentDepartement">
+                </div>
+                <div class="form-group">
+                    <label for="editStudentService">Service</label>
+                    <input type="text" id="editStudentService">
+                </div>
+                <div class="form-group">
+                    <label for="editStudentLaboratoire">Laboratoire</label>
+                    <input type="text" id="editStudentLaboratoire">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="app.js?v=11"></script>

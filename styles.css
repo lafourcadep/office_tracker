@@ -119,24 +119,109 @@ header h1 {
 
 /* Forms */
 .form {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 15px;
     padding: 20px;
     background-color: #f8f9fa;
     border-radius: 8px;
     border: 1px solid #dee2e6;
 }
 
+.form > .btn {
+    align-self: flex-end;
+    flex-shrink: 0;
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+}
+
+.form-group-narrow {
+    flex: 0 0 100px;
 }
 
 .form-group label {
     margin-bottom: 5px;
     font-weight: 500;
     color: #495057;
+    text-align: center;
+}
+
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e30613;
+    box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.1);
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    justify-content: center;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #495057;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #e30613;
+}
+
+.reseau-badge {
+    display: inline-block;
+    background-color: #111;
+    color: white;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 3px;
+}
+
+input[type="file"] {
+    color: transparent;
+}
+
+input[type="file"]::-webkit-file-upload-button,
+input[type="file"]::file-selector-button {
+    color: #495057;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover,
+input[type="file"]::file-selector-button:hover {
+    color: #e30613;
 }
 
 .form-group input,
@@ -212,6 +297,18 @@ header h1 {
 .btn-sm {
     padding: 5px 10px;
     font-size: 13px;
+}
+
+.btn-icon {
+    font-size: 1.3em;
+    padding: 4px 8px;
+    line-height: 1;
+    background-color: #111;
+    color: white;
+}
+
+.btn-icon:hover {
+    background-color: #333;
 }
 
 /* Student avatars */
@@ -308,9 +405,6 @@ tbody tr:hover {
     background-color: #28a745;
 }
 
-.legend-color.near-full {
-    background-color: #ffc107;
-}
 
 .legend-color.full {
     background-color: #dc3545;
@@ -319,29 +413,24 @@ tbody tr:hover {
 #timelineContainer {
     border: 1px solid #dee2e6;
     border-radius: 8px;
+    overflow: hidden;
 }
 
 .timeline-wrapper {
-    display: flex;
-}
-
-.timeline-left {
-    flex-shrink: 0;
-    width: 200px;
-    border-right: 2px solid #dee2e6;
-}
-
-.timeline-right {
-    flex: 1;
     overflow-x: auto;
 }
 
-.timeline-right-inner {
-    width: max-content;
+.timeline-table {
+    border-collapse: collapse;
 }
 
-.timeline-month-row {
-    display: flex;
+.timeline-sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 180px;
+    min-width: 180px;
+    max-width: 180px;
 }
 
 .timeline-header-cell {
@@ -350,57 +439,32 @@ tbody tr:hover {
     color: white;
     font-weight: 600;
     text-align: center;
-    border-bottom: 1px solid #c0050f;
     white-space: nowrap;
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.timeline-left .timeline-header-cell {
-    width: 100%;
-}
-
-.timeline-month-row .timeline-header-cell {
-    width: 140px;
-    flex-shrink: 0;
-    border-left: 1px solid #c0050f;
+    border: 1px solid #c0050f;
 }
 
 .timeline-office-name {
     padding: 12px;
     background-color: #f8f9fa;
     font-weight: 500;
-    border-bottom: 1px solid #dee2e6;
-    display: flex;
-    align-items: center;
-    min-height: 60px;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    text-align: center;
 }
 
 .timeline-cell {
     padding: 8px;
-    border-bottom: 1px solid #dee2e6;
-    border-left: 1px solid #dee2e6;
+    border: 1px solid #dee2e6;
     text-align: center;
     font-size: 13px;
     width: 140px;
-    flex-shrink: 0;
-    min-height: 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
+    vertical-align: middle;
 }
 
 .timeline-cell.available {
     background-color: #d4edda;
 }
 
-.timeline-cell.near-full {
-    background-color: #fff3cd;
-}
 
 .timeline-cell.full {
     background-color: #f8d7da;
@@ -411,12 +475,34 @@ tbody tr:hover {
     font-size: 14px;
 }
 
-.student-list {
+.timeline-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.timeline-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.timeline-avatar-initials {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #e30613;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 11px;
-    color: #6c757d;
-    margin-top: 4px;
-    line-height: 1.3;
-    word-break: break-word;
+    font-weight: 600;
+    border: 2px solid white;
 }
 
 /* Messages */
@@ -463,6 +549,52 @@ tbody tr:hover {
     background-color: #d1ecf1;
     color: #0c5460;
     border-left: 4px solid #17a2b8;
+}
+
+/* Edit Student Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    min-width: 380px;
+    max-width: 90vw;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal h2 {
+    color: #495057;
+    border-left: 4px solid #e30613;
+    padding-left: 15px;
+    font-size: 20px;
+}
+
+.modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
 }
 
 /* Responsive Design */
