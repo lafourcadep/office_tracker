@@ -1,53 +1,64 @@
-# Student & Office Management Web App
+# Gestion des Étudiants & Bureaux — CEA
 
-A simple web application to manage students, offices, and their assignments with a visual timeline.
+A web application to manage trainees, offices, and their assignments at CEA, with a visual planning timeline.
 
 ## Features
 
-- **Office Management**: Register and delete offices with capacity limits
-- **Student Management**: Register and delete students with their information
-- **Assignment Management**: Assign students to offices with date ranges
-- **Timeline Visualization**: View office occupancy over time with color-coded capacity status
-- **Data Persistence**: Manual JSON file editing with automatic refresh
+- **Office Management**: Register, edit, and delete offices with building/floor/room, capacity, network types (A/O/C/S), IT equipment, and safe information
+- **Trainee Management**: Register and delete trainees with supervisor, badge ID, photo, and organizational unit (department/service/lab)
+- **Photo Upload**: Upload trainee photos directly from the browser
+- **Assignment Management**: Assign trainees to offices with date ranges
+- **Timeline (Planning)**: Visual monthly overview of office occupancy with color-coded availability
+- **Auto-save**: All changes are automatically persisted to the server via API calls
+- **Archive**: Deleted items are archived in `data_old/` rather than permanently removed
 - **Validation**: Prevents capacity overflows and invalid date ranges
 
 ## Technology Stack
 
-- **Frontend**: Vanilla HTML, CSS, and JavaScript (no frameworks)
-- **Data Storage**: Local JSON file (`data.json`)
-- **Server**: Python 3 HTTP server or Node.js HTTP server
+- **Frontend**: Vanilla HTML, CSS, and JavaScript (no frameworks), French UI
+- **Data Storage**: Per-entity JSON files in `data/` directory
+- **Server**: Python 3 HTTP server or Node.js HTTP server with REST API
 
 ## File Structure
 
 ```
 office_tracker/
-├── index.html       # Main HTML page
-├── styles.css       # All CSS styles
-├── app.js          # Application logic
-├── data.json       # Data storage
-├── server.py       # Python HTTP server
-├── server.js       # Node.js HTTP server
-└── README.md       # This file
+├── index.html          # Main HTML page
+├── styles.css          # All CSS styles
+├── app.js              # Application logic
+├── server.py           # Python HTTP server (recommended)
+├── server.js           # Node.js HTTP server
+├── data.json           # Legacy empty data file (unused)
+├── data/
+│   ├── offices.json    # Office records
+│   ├── students.json   # Trainee records
+│   └── assignments.json # Assignment records
+├── data_old/
+│   ├── offices.json    # Archived (deleted) offices
+│   ├── students.json   # Archived (deleted) trainees
+│   └── assignments.json # Archived (deleted) assignments
+├── static/             # Uploaded images (trainee photos, CEA logo)
+└── README.md           # This file
 ```
 
-## Setup Instructions
+## Setup
 
 ### Prerequisites
 
-- **Python option**: Python 3.x installed on your system
-- **Node.js option**: Node.js installed on your system
+- **Python option**: Python 3.x
+- **Node.js option**: Node.js
 - A modern web browser (Chrome, Firefox, Safari, or Edge)
 
 ### Starting the Application
 
-1. **Open Terminal** and navigate to the project directory:
+1. Navigate to the project directory:
    ```bash
    cd office_tracker
    ```
 
-2. **Start the server** using either Python or Node.js:
+2. Start the server:
 
-   **Option A — Python:**
+   **Option A — Python (recommended):**
    ```bash
    python3 server.py
    ```
@@ -57,115 +68,106 @@ office_tracker/
    node server.js
    ```
 
-3. **Open your web browser** and visit:
+3. Open your browser at:
    ```
    http://localhost:8000
    ```
 
-4. The application will automatically load the data from `data.json`
-
-### Stopping the Server
-
-Press `Ctrl+C` in the terminal where the server is running.
+Press `Ctrl+C` to stop the server.
 
 ## Usage Guide
 
-### Managing Offices
+### Managing Offices (Bureaux)
 
-1. Navigate to the **Offices** tab
-2. Fill in the form with:
-   - Office Name (e.g., "Room 101")
-   - Location (e.g., "Building A")
-   - Capacity (number of students)
-3. Click **Add Office**
-4. View all offices in the table below
-5. Click **Delete** to remove an office (only if it has no assignments)
+1. Navigate to the **Bureaux** tab
+2. Fill in the form:
+   - **Bâtiment**: Building identifier (e.g., "K")
+   - **Étage**: Floor (e.g., "ET1")
+   - **Pièce**: Room name/number (e.g., "B176")
+   - **Capacité**: Maximum number of occupants (1–10)
+   - **Réseaux**: Available network types (A, O, C, S) — check all that apply
+   - **Matériel informatique**: IT equipment description (optional)
+   - **Coffre(s)**: Safe information (optional)
+3. Click **Ajouter** — the office is saved immediately
+4. Click the edit button on any office to modify it via the modal
+5. Click **Supprimer** to archive and remove an office (only if it has no active assignments)
 
-### Managing Students
+### Managing Trainees (Étudiants)
 
-1. Navigate to the **Students** tab
-2. Fill in the form with:
-   - Student Name
-   - Email Address
-   - Student ID
-3. Click **Add Student**
-4. View all students in the table below
-5. Click **Delete** to remove a student (only if they have no assignments)
+1. Navigate to the **Étudiants** tab
+2. Fill in the form:
+   - **Nom**: Full name
+   - **Encadrant**: Supervisor name
+   - **Numéro de badge**: Badge ID
+   - **Département / Service / Laboratoire**: Organizational unit (optional)
+   - **Photo**: Upload a photo image (optional)
+3. Click **Ajouter** — the trainee is saved immediately
 
-### Creating Assignments
+### Creating Assignments (Affectations)
 
-1. Navigate to the **Assignments** tab
-2. Select a student from the dropdown
-3. Select an office from the dropdown
-4. Choose start and end dates
-5. Click **Create Assignment**
-6. The system will validate:
+1. Navigate to the **Affectations** tab
+2. Select a trainee and an office from the dropdowns
+3. Set start and end dates
+4. Click **Créer l'affectation**
+5. The system validates:
    - End date is after start date
    - Office capacity is not exceeded on any day in the range
-7. View all assignments in the table below
-8. Click **Delete** to remove an assignment
 
-### Viewing the Timeline
+### Viewing the Planning (Timeline)
 
-1. Navigate to the **Timeline** tab
-2. View office occupancy by month:
-   - **Green cells**: Available (< 80% capacity)
-   - **Yellow cells**: Near full (80-99% capacity)
-   - **Red cells**: Full or over capacity (≥ 100%)
-3. Each cell shows the occupancy fraction (e.g., "3/4" means 3 out of 4 spots filled)
+1. Navigate to the **Planning** tab
+2. View monthly office occupancy:
+   - **Green cells**: Space available
+   - **Red cells**: Office full
+3. Each cell shows the occupancy count
 
 ## Data Persistence
 
-### Method 1: Download & Replace
+Data is automatically saved to the server on every change (add, edit, delete). No manual download or refresh is needed.
 
-1. Make changes in the web app (add offices, students, assignments)
-2. Click the **Download JSON** button in the header
-3. Save the file as `data.json`
-4. Replace the existing `data.json` file in the project directory
-5. Click **Refresh Data** to reload
+The server exposes these API endpoints:
+- `POST /api/save/<type>` — overwrite `data/<type>.json` (type: `offices`, `students`, or `assignments`)
+- `POST /api/archive/<type>` — append items to `data_old/<type>.json`
+- `POST /api/upload/photo` — save a base64-encoded image to `static/`
 
-### Method 2: Manual Editing
+The **Actualiser** button reloads data from the server. The **Exporter JSON** button downloads a combined JSON snapshot for backup.
 
-1. Open `data.json` in any text editor
-2. Manually edit the JSON structure:
-   ```json
-   {
-     "offices": [...],
-     "students": [...],
-     "assignments": [...]
-   }
-   ```
-3. Save the file
-4. Click **Refresh Data** in the web app
+## Data Structure
 
-### Data Structure
-
-**Office Object:**
+**Office object (`data/offices.json`):**
 ```json
 {
-  "id": "off-1",
-  "name": "Room 101",
-  "location": "Building A",
-  "capacity": 4
+  "id": "b176_ket1_1",
+  "name": "B176",
+  "batiment": "K",
+  "etage": "ET1",
+  "capacity": 1,
+  "reseaux": ["A", "O", "C"],
+  "materiel": "1 poste C windows, 1 poste O linux",
+  "coffres": ""
 }
 ```
 
-**Student Object:**
+**Trainee object (`data/students.json`):**
 ```json
 {
-  "id": "stu-1",
-  "name": "John Doe",
-  "email": "john@university.edu",
-  "studentId": "S12345"
+  "id": "paullafourcade_607406",
+  "name": "Paul Lafourcade",
+  "encadrant": "N/A",
+  "badgeId": "607406",
+  "photo": "static/photo_paullafourcade_607406.jpg",
+  "departement": "DPEM",
+  "service": "SD2M",
+  "laboratoire": "LD2M"
 }
 ```
 
-**Assignment Object:**
+**Assignment object (`data/assignments.json`):**
 ```json
 {
   "id": "asn-1",
-  "studentId": "stu-1",
-  "officeId": "off-1",
+  "studentId": "paullafourcade_607406",
+  "officeId": "b176_ket1_1",
   "startDate": "2026-02-01",
   "endDate": "2026-06-30"
 }
@@ -173,47 +175,21 @@ Press `Ctrl+C` in the terminal where the server is running.
 
 ## Validation Rules
 
-- **Office capacity**: Must be a positive integer (≥ 1)
-- **Email format**: Must be a valid email address
+- **Capacity**: Must be a positive integer (1–10)
 - **Assignment dates**: End date must be after start date
 - **Capacity limits**: Cannot exceed office capacity on any day in the assignment period
-- **Deletion constraints**:
-  - Cannot delete offices with active assignments
-  - Cannot delete students with active assignments
-
-## Tips
-
-- Use the **Refresh Data** button after manually editing `data.json`
-- The timeline automatically adjusts to show all months covered by assignments
-- Color coding helps identify offices nearing capacity
-- All changes are stored in memory until you download the JSON file
-- IDs are automatically generated when adding new items
+- **Deletion constraints**: Cannot delete offices or trainees with active assignments
 
 ## Troubleshooting
 
-**Problem**: Page shows "Error loading data"
-- **Solution**: Ensure `data.json` exists and contains valid JSON. Check the browser console for details.
+**"Error loading data"**: Ensure the server is running and `data/` directory contains valid JSON files.
 
-**Problem**: Changes don't persist after refresh
-- **Solution**: You must download the JSON file and replace the existing `data.json`, then click Refresh Data.
+**Changes not persisting**: Check that the server is running — auto-save requires the API endpoints to be reachable. Look at the browser console for API errors.
 
-**Problem**: Timeline shows empty
-- **Solution**: Ensure you have at least one office registered. The timeline will show current year by default if no assignments exist.
+**Timeline shows empty**: At least one office must be registered. The timeline defaults to the current year when no assignments exist.
 
-**Problem**: Cannot delete office or student
-- **Solution**: Delete all their assignments first, then delete the office/student.
+**Cannot delete office or trainee**: Delete all associated assignments first.
 
 ## Browser Compatibility
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
-## License
-
-This is a demonstration project for educational purposes.
-
-## Support
-
-For issues or questions, please check the validation messages displayed in the app and the browser console for error details.
+Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
